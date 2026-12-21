@@ -12,7 +12,7 @@ const raw = {
     ['2026-02-07', 7], // future: ignored
   ],
   commits: 10, prs: 2, issues: 1, repoCount: 3,
-  repos: [{ stars: 4, langs: [['Python', 300], ['Go', 100]] }, { stars: 1, langs: [['Python', 100]] }],
+  repos: [{ stars: 4, langs: [['Python', 300], ['Go', 100], ['Jupyter Notebook', 9000]] }, { stars: 1, langs: [['Python', 100]] }],
 };
 
 test('summarize computes streaks, peaks and languages', () => {

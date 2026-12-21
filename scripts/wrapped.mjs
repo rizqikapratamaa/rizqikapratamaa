@@ -81,6 +81,8 @@ async function fetchRaw(login, year, token) {
   };
 }
 
+// Notebook bytes (outputs, images) dwarf real code, so they would bury every other language.
+const HIDDEN_LANGS = new Set(['Jupyter Notebook']);
 const argmax = (a) => a.indexOf(Math.max(...a));
 
 export function summarize(raw, today) {
@@ -100,7 +102,7 @@ export function summarize(raw, today) {
   while (i >= 0 && days[i][1] > 0) { current++; i--; }
 
   const langMap = {};
-  for (const r of raw.repos) for (const [name, size] of r.langs) langMap[name] = (langMap[name] || 0) + size;
+  for (const r of raw.repos) for (const [name, size] of r.langs) if (!HIDDEN_LANGS.has(name)) langMap[name] = (langMap[name] || 0) + size;
   const langBytes = Object.values(langMap).reduce((a, b) => a + b, 0) || 1;
   const langs = Object.entries(langMap).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([name, size]) => ({ name, pct: (size / langBytes) * 100 }));
 
