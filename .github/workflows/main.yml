@@ -39,6 +39,12 @@ jobs:
         env:
            GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Generate the Wrapped cards in './dist/'
+        run: node scripts/wrapped.mjs dist
+        env:
+          # Optional WRAPPED_TOKEN (classic PAT, read:user) also counts private contributions.
+          GITHUB_TOKEN: ${{ secrets.WRAPPED_TOKEN || secrets.GITHUB_TOKEN }}
+
       - name: Show build status
         run: git status
 

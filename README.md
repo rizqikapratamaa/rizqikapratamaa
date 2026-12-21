@@ -52,15 +52,12 @@
 
 ---
 
-<h3 align="center">📊 GitHub Analytics</h3>
+<h3 align="center">🎧 My GitHub Wrapped</h3>
 
 <p align="center">
-  <img width="49%" src="https://github-readme-stats.vercel.app/api?username=rizqikapratamaa&show_icons=true&count_private=true&hide_border=true&title_color=64A1F4&icon_color=64A1F4&text_color=9f9f9f&bg_color=0d1117" alt="GitHub Stats" />
-  <img width="49%" src="https://github-readme-streak-stats.herokuapp.com?user=rizqikapratamaa&hide_border=true&background=0d1117&stroke=64A1F4&ring=64A1F4&fire=64A1F4&currStreakLabel=64A1F4&sideNums=9f9f9f&sideLabels=9f9f9f&dates=9f9f9f&currStreakNum=9f9f9f" alt="GitHub Streak" />
-</p>
-
-<p align="center">
-  <img width="60%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=rizqikapratamaa&layout=compact&hide_border=true&title_color=64A1F4&text_color=9f9f9f&bg_color=0d1117&langs_count=8" alt="Top Languages" />
+  <img width="100%" src="https://raw.githubusercontent.com/rizqikapratamaa/rizqikapratamaa/output/wrapped-hero.svg" alt="Qika's GitHub Wrapped" />
+  <img width="100%" src="https://raw.githubusercontent.com/rizqikapratamaa/rizqikapratamaa/output/wrapped-stats.svg" alt="Contributions, streak, best month, best day and stars this year" />
+  <img width="100%" src="https://raw.githubusercontent.com/rizqikapratamaa/rizqikapratamaa/output/wrapped-langs.svg" alt="Top languages this year" />
 </p>
 
 ---
