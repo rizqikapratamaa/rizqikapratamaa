@@ -10,27 +10,40 @@ const LOGIN = 'rizqikapratamaa';
 const ME = {
   short: 'Qika',
   name: 'Rizqika Mulia Pratama',
-  role: 'Software & AI/ML Engineer from Bandung, Indonesia',
-  line: 'CS @ Institut Teknologi Bandung  ·  Software Engineer @ SpedGrow, Singapore',
+  role: 'Software & AI Engineer · Bandung, Indonesia',
+  line: 'Computer Science, ITB ’26  ·  Engineer @ ITB  ·  CTO @ Ulinify',
   now: [
-    ['Software Engineer @ SpedGrow', 'Web & mobile apps in Go, Flutter & Vue, plus an AI recommendation system'],
-    ['AI Lab Assistant @ ITB', 'Teaching Artificial Intelligence, Machine Learning & Computational Logic'],
-    ['Research', 'Legal NLP (LLM / QLoRA), Computer Vision (YOLOv8 / CNN), algorithmic modeling'],
-    ['Focus', 'Agentic AI · Recommendation Systems · Data Engineering · MLOps'],
+    ['Forward Deployed Engineer @ ITB', 'Admission & academic platform for ~10,000 users; Letter of Acceptance from ~15 min to one click'],
+    ['Software Engineer @ SpedGrow, Singapore', 'BuddINg Life for ~1,000 users across ~50 schools; deploys cut from ~2 hours to ~8 minutes'],
+    ['Co-founder & CTO @ Ulinify', 'Sustainability rewards app: React Native, Express/Bun, PostgreSQL; beta launched Dec 2026'],
+    ['Previously', 'Data Engineer @ Oviatech · Backend Engineer @ Magna Partners · AI Lab Assistant @ ITB'],
   ],
   moments: [
-    ['Ganesha Awardee', 'The highest institutional honor at ITB'],
-    ['1st Place · FindIT! 2025', 'Top team out of 227 teams nationwide'],
-    ['GEMASTIK Finalist', 'National Data Mining, 2023 & 2024'],
+    ['Class of 2026', 'B.Eng. Computer Science, Institut Teknologi Bandung'],
+    ['IEEE ICAICTA 2026 paper', 'Process-supervised multi-agent RAG: 96% constraint satisfaction vs 70% baseline'],
+    ['Anugerah Citra Ganesha 2025', 'ITB’s highest institutional honor'],
+    ['1st of 227 teams · FindIT! 2025', 'Data Analyst Competition, Universitas Gadjah Mada'],
+    ['GEMASTIK Finalist', 'Top 20 national, Data Mining Competition 2023 & 2024'],
   ],
   stack: [
-    ['Languages', ['Python', 'TypeScript', 'Go', 'PHP', 'Java', 'C++', 'Kotlin', 'Dart']],
-    ['Frameworks', ['Next.js', 'React', 'Vue', 'Express', 'Laravel', 'Django', 'Flutter', 'Tailwind']],
-    ['ML & Data', ['PyTorch', 'TensorFlow', 'scikit-learn', 'PostgreSQL', 'MySQL', 'MongoDB', 'Redis', 'Kafka']],
-    ['Tools', ['Docker', 'Git', 'Linux', 'GCP', 'Firebase', 'Figma', 'VS Code']],
+    ['Languages', ['Go', 'TypeScript', 'Python', 'SQL', 'JavaScript', 'Dart']],
+    ['Backend', ['Gin', 'Express', 'Bun', 'Hono', 'FastAPI', 'OpenAPI']],
+    ['Frontend', ['Vue 3', 'React', 'React Native', 'Next.js', 'Flutter', 'Astro']],
+    ['Data', ['PostgreSQL', 'Redis', 'Kafka', 'Airflow', 'Spark', 'Hive']],
+    ['AI / ML', ['RAG', 'Multi-agent', 'PyTorch', 'Hugging Face', 'OpenAI', 'Gemini']],
+    ['Infra', ['Docker', 'GitHub Actions', 'GitLab CI/CD', 'Cloud Build', 'Caddy', 'Linux']],
+  ],
+  // Mirrors the Download table in the curriculum-vitae repo.
+  cv: [
+    ['Full', 'Complete CV, generalist summary'],
+    ['Software Engineer', 'Backend and full-stack delivery'],
+    ['AI/ML Engineer', 'Applied ML, LLM/RAG research, MLOps'],
+    ['Data Engineer', 'ETL, pipelines, data governance'],
+    ['IT Consultant', 'Discovery, requirements, delivery'],
+    ['Engineering Manager', 'Technical leadership'],
   ],
   outro: 'Let’s build reliable, intelligent systems together.',
-  links: 'itsqika.com  ·  linkedin.com/in/qika  ·  rizqikapratamaa@gmail.com',
+  links: 'itsqika.com  ·  linkedin.com/in/qika  ·  rizqikamuliapratama@gmail.com',
 };
 
 const C = { bg: '#121212', white: '#FFFFFF', muted: '#A7A7A7', bar: '#3E3E3E', line: '#2A2A2A', chip: '#242424',
@@ -190,10 +203,10 @@ ${rows(188, 72, ME.now, a)}</g>`);
 }
 
 function moments(s, step, a) {
-  return frame(146 + ME.moments.length * 82, step, a, `
+  return frame(178 + ME.moments.length * 74, step, a, `
 ${label(40, 72, 'Top moments')}
 <g class="fade">${heading(128, 'Highlights')}
-${rows(194, 82, ME.moments, a, true)}</g>`);
+${rows(194, 74, ME.moments, a, true)}</g>`);
 }
 
 function stack(s, step, a) {
@@ -298,6 +311,20 @@ ${eq(40, 72, a)}${label(64, 72, 'On repeat')}
 ${rowsSvg}</g>`);
 }
 
+function resume(s, step, a) {
+  const list = ME.cv.map(([title, framing], i) => {
+    const y = 196 + i * 48;
+    return txt(40, y, 18, i + 1, { w: 7, fill: C.muted }) + txt(84, y, 21, title, { w: 9, attrs: 'letter-spacing="-.3"' }) +
+      txt(360, y, 15, framing, { w: 5, fill: C.muted }) + txt(800, y, 13, 'PDF ↗', { w: 7, fill: a, attrs: 'text-anchor="end" letter-spacing="1"' }) +
+      `<rect x="40" y="${y + 18}" width="760" height="1" fill="${C.line}"/>`;
+  }).join('');
+  return frame(204 + ME.cv.length * 48, step, a, `
+${label(40, 72, 'Bonus tracks')}
+<g class="fade">${heading(128, 'The full résumé')}
+${txt(40, 156, 15, 'Six cuts of one CV, each tuned for a role. Click to open.', { w: 5, fill: C.muted })}
+${list}</g>`);
+}
+
 function outro(s, step, a) {
   return frame(410, step, a, `
 ${vinyl(724, 236, 172, a)}
@@ -313,7 +340,7 @@ ${txt(40, 374, 14, ME.links, { w: 7 })}
 // Story order = README order. [file name, renderer, accent]
 export const CARDS = [
   ['intro', intro, C.green], ['now', now, C.lilac], ['highlights', moments, C.pink], ['stack', stack, C.lime],
-  ['hero', hero, C.green], ['stats', stats, C.green], ['days', days, C.green], ['langs', langs, C.lilac], ['outro', outro, C.green],
+  ['hero', hero, C.green], ['stats', stats, C.green], ['days', days, C.green], ['langs', langs, C.lilac], ['cv', resume, C.pink], ['outro', outro, C.green],
 ];
 TOTAL = CARDS.length;
 export const render = (s) => CARDS.map(([name, draw, accent], i) => [name, draw(s, i, accent)]);

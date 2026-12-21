@@ -36,7 +36,7 @@ test('every card renders well-formed, escaped SVG', () => {
   const s = summarize({ ...raw, repos: [{ stars: 0, langs: [['C<&>', 1]] }] }, '2026-02-06');
   assert.equal(s.activeDays, 6);
   const cards = render(s);
-  assert.equal(cards.length, 9);
+  assert.equal(cards.length, 10);
   for (const [name, svg] of cards) {
     assert.ok(svg.startsWith('<svg') && svg.trimEnd().endsWith('</svg>'), name);
     assert.ok(!/<[a-z]+\b[^>]*\s([a-z-]+)="[^"]*"[^>]*\s\1="/.test(svg), `${name}: duplicate attribute`);
