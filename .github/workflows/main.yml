@@ -27,6 +27,13 @@ jobs:
       - name: Clone repo
         uses: actions/checkout@v3
     
+      - name: Generate the Wrapped cards in './dist/'
+        # Runs before snk: its Docker step leaves dist/ owned by root.
+        run: node scripts/wrapped.mjs dist
+        env:
+          # Optional WRAPPED_TOKEN (classic PAT, read:user) also counts private contributions.
+          GITHUB_TOKEN: ${{ secrets.WRAPPED_TOKEN || secrets.GITHUB_TOKEN }}
+
       - name: Generate the snake files in './dist/'
         uses: Platane/snk@v3
         id: snake-gif
@@ -38,12 +45,6 @@ jobs:
             dist/github-contribution-grid-snake.gif?color_snake=orange&color_dots=#bfd6f6,#8dbdff,#64a1f4,#4b91f1,#3c7dd9
         env:
            GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Generate the Wrapped cards in './dist/'
-        run: node scripts/wrapped.mjs dist
-        env:
-          # Optional WRAPPED_TOKEN (classic PAT, read:user) also counts private contributions.
-          GITHUB_TOKEN: ${{ secrets.WRAPPED_TOKEN || secrets.GITHUB_TOKEN }}
 
       - name: Show build status
         run: git status
